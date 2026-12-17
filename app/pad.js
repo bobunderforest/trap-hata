@@ -315,4 +315,12 @@ function resize() {
 
 resize();
 
+new ResizeObserver(resize).observe(safeArea);
 window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', resize);
+window.visualViewport?.addEventListener('resize', resize);
+document.addEventListener('fullscreenchange', resize);
+document.addEventListener('webkitfullscreenchange', resize);
+window.addEventListener('load', resize);
+window.addEventListener('pageshow', resize);
+document.addEventListener('visibilitychange', resize);
